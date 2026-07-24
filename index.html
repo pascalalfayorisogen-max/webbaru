@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Modern dengan Background Foto</title>
+  <style>
+    /* Tombol Close di pojok kanan atas */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  z-index: 2;
+}
+.close-btn:hover {
+  color: #00c3ff;
+}
+
+    
+    /* Import font modern */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { color: #fff; }
+    html { scroll-behavior: smooth; }
+
+    /* Navbar modern */
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    nav .logo { font-size: 1.6rem; font-weight: 600; color: #00c3ff; letter-spacing: 2px; }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul li a {
+      text-decoration: none; color: #fff; font-weight: 500; position: relative; transition: color 0.3s ease;
+    }
+    nav ul li a::after {
+      content: ""; position: absolute; left: 0; bottom: -5px;
+      width: 0%; height: 2px; background: #00c3ff; transition: width 0.3s ease;
+    }
+    nav ul li a:hover { color: #00c3ff; }
+    nav ul li a:hover::after { width: 100%; }
+
+    /* Hero dengan background foto */
+    .hero {
+      height: 100vh;
+      background: url('fotosaya.jpeg') no-repeat center center/cover;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; position: relative;
+    }
+    .hero::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+    }
+    .hero h1, .hero p, .hero button { position: relative; z-index: 1; }
+    .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; }
+    .hero button {
+      background: #00c3ff; color: #fff; border: none;
+      padding: 0.8rem 1.5rem; border-radius: 8px; cursor: pointer;
+      transition: 0.3s; box-shadow: 0 0 0 rgba(0,195,255,0.7);
+    }
+    .hero button:hover {
+      background: #fff; color: #00c3ff;
+      box-shadow: 0 0 20px rgba(0,195,255,0.7);
+    }
+
+    /* Section */
+    section { padding: 4rem 2rem; text-align: center; background: #111; }
+    section h2 { font-size: 2rem; margin-bottom: 1rem; color: #00c3ff; }
+    section p { max-width: 700px; margin: 0 auto 2rem; color: #ddd; }
+
+    /* Contact sosial */
+    .social-item {
+      display: flex; align-items: center; gap: 0.8rem; justify-content: center;
+      margin: 0.5rem 0;
+    }
+    .social-item i { font-size: 1.8rem; color: #fff; transition: color 0.3s ease; }
+    .social-item a { text-decoration: none; color: #fff; font-size: 1rem; transition: color 0.3s ease; }
+    .social-item:hover i, .social-item:hover a { color: #00c3ff; }
+
+    /* Footer */
+    footer { background: #000; text-align: center; padding: 1.5rem; }
+
+    /* Popup Modal */
+    #modal {
+      display: none;
+      position: fixed; top:0; left:0; width:100%; height:100%;
+      background: url('fotocuy.jpeg') no-repeat center center/cover;
+      z-index: 2000;
+      animation: fadeIn 0.5s ease forwards;
+
+      /* Fix scroll di HP */
+      overflow-y: auto;
+    }
+    #modal::after {
+      content: ""; position: absolute; top:0; left:0; right:0; bottom:0;
+      background: rgba(255,255,255,0.1); backdrop-filter: blur(15px);
+    }
+    #modal .content {
+      position: relative; z-index: 1;
+      margin:5% auto; background: rgba(255,255,255,0.15); backdrop-filter: blur(20px);
+      color:#fff; padding:2rem; width:90%; max-width:600px; border-radius:20px; text-align:center;
+      animation: slideUp 0.8s ease forwards; box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+
+      /* biar nggak ada scroll horizontal */
+      overflow-x: hidden;
+    }
+    #modal img {
+      width:200px; margin:10px; border-radius:12px; transition: transform 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    #modal img:hover { transform: scale(1.08); }
+    #modal button {
+      margin-top: 1rem; background: #00c3ff; color: #fff; border: none;
+      padding: 0.8rem 1.5rem; border-radius: 8px; cursor: pointer; transition: 0.3s;
+    }
+    #modal button:hover { background: #fff; color: #00c3ff; box-shadow: 0 0 20px rgba(0,195,255,0.7); }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes slideUp { from {transform:translateY(50px); opacity:0;} to {transform:translateY(0); opacity:1;} }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">MyWebsite</div>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <h1>Hello everyone, Welcome my website!</h1>
+    <p>Website ini adalah untuk melihat tentang diri yori.</p>
+    <button onclick="document.getElementById('modal').style.display='block'">Explorer</button>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>Tentang Saya</h2>
+    <p>Saya seorang siswa SMK Telkom Jakarta jurusan TKJ, sedang belajar coding membuat website.</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Kontak</h2>
+    <p>Email: pascalalfayorisogen@gmail.com</p>
+    <div class="social-item">
+      <i class="fab fa-tiktok"></i>
+      <a href="https://www.tiktok.com/@onlyalfadara" target="_blank">@onlyalfadara</a>
+    </div>
+    <div class="social-item">
+      <i class="fab fa-instagram"></i>
+      <a href="https://www.instagram.com/Notjustpascalfx_" target="_blank">@Notjustpascalfx</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Pascal corporate. All rights reserved.</p>
+  </footer>
+
+  <!-- Modal Galeri -->
+<div id="modal">
+  <div class="content">
+    <!-- Tombol Close di pojok kanan atas -->
+    <span class="close-btn" onclick="document.getElementById('modal').style.display='none'">&times;</span>
+
+    <h2>This is my foto and with my girlfriend</h2>
+    <img src="fotogue1.jpeg" alt="Foto 1">
+    <img src="fotogue2.jpeg" alt="Foto 2">
+    <img src="fotogue3.jpeg" alt="Foto 3">
+    <br><br>
+    <!-- Tombol Close di bawah -->
+    <button onclick="document.getElementById('modal').style.display='none'">Tutup</button>
+  </div>
+</div>
